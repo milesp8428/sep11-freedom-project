@@ -68,7 +68,7 @@ function update() {
 ```
 * What this does is it creates a block then using different aspects of phaser such as ```scene``` and the ```this.input.keyboard.createCursorKeys``` makes it move around. All the if statements at the end diside how fast the block is moving around. The way they chose how fast its moving is though the amount of pixels its able to cover in a given time. Its kind of like Miles per hour but for pixels.
 
-* I also watched this [video](https://www.youtube.com/watch?v=jHTRu4iNTcA) it gave a good introduction to phaser and they are the same people who have this big website that is a really good teaching how to use phaser. 
+* I also watched this [video](https://www.youtube.com/watch?v=jHTRu4iNTcA); it gave a good introduction to phaser and they are the same people who have this big website that is a really good teaching on how to use Phaser. 
 
 
 <!-- 
@@ -78,3 +78,39 @@ function update() {
 * Questions you still have
 * What you're going to try next
 -->
+### 11/22/26:
+* Two weeks ago i learned how to move things around and create the backbone of a game with Phaser. For my project, I need to be able to make things accelerate downward so they fall. First, I have to figure out if this is even possible.
+* The answer to if it is even possible is yes, and it's actually very simple. Here is the code that I found that demonstrates gravity:
+
+```js
+let gravity = 0.5;
+let y = 0, speed = 0;
+
+const canvas = document.createElement("canvas");
+canvas.width = 300;
+canvas.height = 300;
+canvas.style.background = "#0f172a";
+document.body.appendChild(canvas);
+
+const ctx = canvas.getContext("2d");
+
+function loop() {
+  speed += gravity;
+  y += speed;
+  if (y > 280) { y = 0; speed = 0; }
+
+  ctx.clearRect(0, 0, 300, 300);
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(140, y, 20, 20);
+  requestAnimationFrame(loop);
+}
+```
+* It's actually quite simple how the gravity works; they use ```let gravity = 0.5;```, ```1speed += gravity;```
+ and ```y += speed;```.
+* The ```let gravity = 0.5;``` is just assining .5 to the varible gravity.
+* The ```1speed += gravity;``` is what actually makes it accelerate as it moves.
+* The ```y += speed;``` tells it to move the squar down by that much.
+
+* My next plan is to make a lot of these flailing things but in all different shapes and sizes. I wonder if it would be easier to make the fruits that will have to fall in the code, or to import an image.
+* After asking a previous SEP student who was also on the cross country team when I was in freshman year, he recommended just importing the fruit because it would be difficult to make it in the code.
+
