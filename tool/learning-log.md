@@ -114,3 +114,5 @@ function loop() {
 * My next plan is to make a lot of these flailing things but in all different shapes and sizes. I wonder if it would be easier to make the fruits that will have to fall in the code, or to import an image.
 * After asking a previous SEP student who was also on the cross country team when I was in freshman year, he recommended just importing the fruit because it would be difficult to make it in the code.
 
+### 11/30/26:
+I continued to use Phaser to see how I could apply it to my project. i wanted to fuiger out what i needed to do next so i could know what to work on. previosly i learned how to make somtign fall with gravty. i was also thinking about adding somthing at talks about gravity in the actall game. 
