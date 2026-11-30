@@ -206,4 +206,4 @@ new Phaser.Game({
 </body>
 </html>
 ```
-this code has very simmaler stuff to what i want to make so i can qply it.
+This code has very similar stuff to what I want to make, so I can apply it.
