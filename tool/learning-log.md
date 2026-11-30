@@ -116,7 +116,7 @@ function loop() {
 
 ### 11/30/26:
 I continued to use Phaser to see how I could apply it to my project. i wanted to fuiger out what i needed to do next so i could know what to work on. previosly i learned how to make somtign fall with gravty. i was also thinking about adding somthing at talks about gravity in the actall game. this is some code i found that is very simmaler to what i am trying to make:
-js```<!DOCTYPE html>
+```js <!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"><title>Phaser 2D Dodge</title>
 <style>body{margin:0;background:#111;display:grid;place-items:center;height:100vh}</style>
