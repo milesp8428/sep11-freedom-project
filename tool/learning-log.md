@@ -115,4 +115,95 @@ function loop() {
 * After asking a previous SEP student who was also on the cross country team when I was in freshman year, he recommended just importing the fruit because it would be difficult to make it in the code.
 
 ### 11/30/26:
-I continued to use Phaser to see how I could apply it to my project. i wanted to fuiger out what i needed to do next so i could know what to work on. previosly i learned how to make somtign fall with gravty. i was also thinking about adding somthing at talks about gravity in the actall game. 
+I continued to use Phaser to see how I could apply it to my project. i wanted to fuiger out what i needed to do next so i could know what to work on. previosly i learned how to make somtign fall with gravty. i was also thinking about adding somthing at talks about gravity in the actall game. this is some code i found that is very simmaler to what i am trying to make:
+js```<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Phaser 2D Dodge</title>
+<style>body{margin:0;background:#111;display:grid;place-items:center;height:100vh}</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+<script>
+const W = 800, H = 600, SPEED = 220, START_LIVES = 3;
+
+class MainScene extends Phaser.Scene {
+  constructor() { super('main'); }
+
+  create() {
+    this.lives = START_LIVES;
+    this.invuln = false;
+
+    this.physics.world.setBounds(0, 0, W, H);
+
+    // Player
+    this.player = this.add.rectangle(W / 2, H / 2, 32, 32, 0x4fc3f7);
+    this.physics.add.existing(this.player);
+    this.player.body.setCollideWorldBounds(true);
+
+    // Obstacles (static)
+    this.obstacles = this.physics.add.staticGroup();
+    [[150, 150, 120, 20], [650, 150, 20, 120], [400, 450, 200, 20], [150, 450, 20, 120]]
+      .forEach(([x, y, w, h]) => {
+        const r = this.add.rectangle(x, y, w, h, 0xff5555);
+        this.physics.add.existing(r, true);
+        this.obstacles.add(r);
+      });
+
+    this.physics.add.collider(this.player, this.obstacles, this.hit, null, this);
+
+    // Controls
+    this.keys = this.input.keyboard.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D');
+
+    this.hud = this.add.text(12, 12, '', { fontSize: '22px', color: '#fff' });
+    this.updateHud();
+  }
+
+  hit() {
+    if (this.invuln) return;
+    this.lives--;
+    this.updateHud();
+
+    if (this.lives <= 0) {
+      this.player.body.setVelocity(0);
+      this.add.text(W / 2, H / 2, 'Game Over\nClick to restart', {
+        fontSize: '32px', color: '#fff', align: 'center'
+      }).setOrigin(0.5);
+      this.input.once('pointerdown', () => this.scene.restart());
+      return;
+    }
+
+    // brief invulnerability + flash
+    this.invuln = true;
+    this.tweens.add({ targets: this.player, alpha: 0.2, duration: 100, yoyo: true, repeat: 4,
+      onComplete: () => { this.player.alpha = 1; this.invuln = false; } });
+  }
+
+  updateHud() {
+    this.hud.setText('Lives: ' + '♥'.repeat(Math.max(this.lives, 0)));
+  }
+
+  update() {
+    const k = this.keys;
+    let vx = 0, vy = 0;
+    if (k.LEFT.isDown || k.A.isDown) vx -= 1;
+    if (k.RIGHT.isDown || k.D.isDown) vx += 1;
+    if (k.UP.isDown || k.W.isDown) vy -= 1;
+    if (k.DOWN.isDown || k.S.isDown) vy += 1;
+
+    const v = new Phaser.Math.Vector2(vx, vy).normalize().scale(SPEED);
+    this.player.body.setVelocity(v.x, v.y);
+  }
+}
+
+new Phaser.Game({
+  type: Phaser.AUTO,
+  width: W, height: H,
+  backgroundColor: '#1e1e2e',
+  physics: { default: 'arcade', arcade: { debug: false } },
+  scene: MainScene
+});
+</script>
+</body>
+</html>
+```
+this code has very simmaler stuff to what i want to make so i can qply it.
