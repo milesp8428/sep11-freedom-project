@@ -114,96 +114,21 @@ function loop() {
 * My next plan is to make a lot of these flailing things but in all different shapes and sizes. I wonder if it would be easier to make the fruits that will have to fall in the code, or to import an image.
 * After asking a previous SEP student who was also on the cross country team when I was in freshman year, he recommended just importing the fruit because it would be difficult to make it in the code.
 
-### 11/30/26:
-I continued to use Phaser to see how I could apply it to my project. i wanted to fuiger out what i needed to do next so i could know what to work on. previosly i learned how to make somtign fall with gravty. i was also thinking about adding somthing at talks about gravity in the actall game. this is some code i found that is very simmaler to what i am trying to make:
-```js <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Phaser 2D Dodge</title>
-<style>body{margin:0;background:#111;display:grid;place-items:center;height:100vh}</style>
-</head>
-<body>
-<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
-<script>
-const W = 800, H = 600, SPEED = 220, START_LIVES = 3;
-
-class MainScene extends Phaser.Scene {
-  constructor() { super('main'); }
-
-  create() {
-    this.lives = START_LIVES;
-    this.invuln = false;
-
-    this.physics.world.setBounds(0, 0, W, H);
-
-    // Player
-    this.player = this.add.rectangle(W / 2, H / 2, 32, 32, 0x4fc3f7);
-    this.physics.add.existing(this.player);
-    this.player.body.setCollideWorldBounds(true);
-
-    // Obstacles (static)
-    this.obstacles = this.physics.add.staticGroup();
-    [[150, 150, 120, 20], [650, 150, 20, 120], [400, 450, 200, 20], [150, 450, 20, 120]]
-      .forEach(([x, y, w, h]) => {
-        const r = this.add.rectangle(x, y, w, h, 0xff5555);
-        this.physics.add.existing(r, true);
-        this.obstacles.add(r);
-      });
-
-    this.physics.add.collider(this.player, this.obstacles, this.hit, null, this);
-
-    // Controls
-    this.keys = this.input.keyboard.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D');
-
-    this.hud = this.add.text(12, 12, '', { fontSize: '22px', color: '#fff' });
-    this.updateHud();
-  }
-
-  hit() {
-    if (this.invuln) return;
-    this.lives--;
-    this.updateHud();
-
-    if (this.lives <= 0) {
-      this.player.body.setVelocity(0);
-      this.add.text(W / 2, H / 2, 'Game Over\nClick to restart', {
-        fontSize: '32px', color: '#fff', align: 'center'
-      }).setOrigin(0.5);
-      this.input.once('pointerdown', () => this.scene.restart());
-      return;
-    }
-
-    // brief invulnerability + flash
-    this.invuln = true;
-    this.tweens.add({ targets: this.player, alpha: 0.2, duration: 100, yoyo: true, repeat: 4,
-      onComplete: () => { this.player.alpha = 1; this.invuln = false; } });
-  }
-
-  updateHud() {
-    this.hud.setText('Lives: ' + '♥'.repeat(Math.max(this.lives, 0)));
-  }
-
-  update() {
-    const k = this.keys;
-    let vx = 0, vy = 0;
-    if (k.LEFT.isDown || k.A.isDown) vx -= 1;
-    if (k.RIGHT.isDown || k.D.isDown) vx += 1;
-    if (k.UP.isDown || k.W.isDown) vy -= 1;
-    if (k.DOWN.isDown || k.S.isDown) vy += 1;
-
-    const v = new Phaser.Math.Vector2(vx, vy).normalize().scale(SPEED);
-    this.player.body.setVelocity(v.x, v.y);
-  }
-}
-
-new Phaser.Game({
-  type: Phaser.AUTO,
-  width: W, height: H,
-  backgroundColor: '#1e1e2e',
-  physics: { default: 'arcade', arcade: { debug: false } },
-  scene: MainScene
-});
-</script>
-</body>
-</html>
+### 12/4/26:
+I have continude to lean about things that i think would be useful for my prject. I have now larned how to make a socre bord. i was looking thorugh [phaser.io](https://phaser.io/tutorials/making-your-first-phaser-3-game/part9) becsue they have a learning section that takes you though each part of a simple game. this is the code on how you make a score bord:
+```js
+var score = 0;
+var scoreText;
 ```
-This code has very similar stuff to what I want to make, so I can apply it.
+Here you are just declaring the variable, you want the socre to start at 0 thats why it is equal to 0. here is the rest of the code:
+```js
+function collectStar (player, star)
+{
+    star.disableBody(true, true);
+
+    score += 10;
+    scoreText.setText('Score: ' + score);
+}
+```
+This code actualy realts to previos code for the game and has to do with when the player gets a star. The ```socre +=10;``` just adds ten to the socre every time the player goes over a star. The ```star.disableBody(true, true);``` makes the star dissaper when you go over it. The first ture makes it so you cant interact with it again and the second makes it so it goes inviable so you dont see it any more. The ```scoreText.setText('Score: ' score);``` updates the socre to shwo the new one.
+
