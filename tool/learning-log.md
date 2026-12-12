@@ -132,3 +132,22 @@ function collectStar (player, star)
 ```
 This code actualy realts to previos code for the game and has to do with when the player gets a star. The ```socre +=10;``` just adds ten to the socre every time the player goes over a star. The ```star.disableBody(true, true);``` makes the star dissaper when you go over it. The first ture makes it so you cant interact with it again and the second makes it so it goes inviable so you dont see it any more. The ```scoreText.setText('Score: ' score);``` updates the socre to shwo the new one.
 
+
+### 12/12/26:
+Now I want to learn how to how to make a character have lives or lose a life when they run into a bad guy. this is what the code should look like to do this:
+```js
+this.physics.add.overlap(
+    this.player,
+    this.enemies,
+    this.hitEnemy,
+    null,
+    this
+);
+```
+* The .overlap detects when they overlap or the collision.
+* hitEnemy() runs.
+* this.lives removes a life.
+* if (this.lives <= 0) checks if the player has lost all their lives.
+     All of this comes to gether to make it so if a the plyer runs over a bad guy they lose a life and if they lose all there lives the game is over.
+
+
