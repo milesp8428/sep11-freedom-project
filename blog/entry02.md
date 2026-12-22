@@ -2,7 +2,7 @@
 ##### 12/20/26
 
 ## Content
-The tool that I have chosen for my project is Phaser. My partner and I have continued to do more research and testing on our project. The way I have been choosing what to research is by trying to think of a part of the game that I don't know how to do. Then, I try to solve it or figure out how it works.
+I chose Phaser for my project. My partner and I have continued to do more research and testing on our project. I have been choosing what to research by thinking about a part of the game I don't know how to do. Then, I try to solve it or figure out how it works.
 
 One thing that I thought of was that, in our game, things are going to be falling. However, it would look weird if they were falling at a constant rate. They need to be accelerating. This is also known as gravity. This is the code that makes this happen:
 ```js
