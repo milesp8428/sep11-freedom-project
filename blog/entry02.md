@@ -31,6 +31,8 @@ function loop() {
 This makes the object accelerated through using ```let gravity = 0.5;```, ```1speed += gravity;```
  and ```y += speed;```.
 
+ Over winter break, I plan to learn how to make a replay button.
+
 ## Engineering Design Process
 I am still in the first step of the engineering design process. So far, I have researched my tool and thought about how to apply it to my game. Moving forward, I hope to continue doing the same thing, along with communicating with my partner to get a better idea of what we want our final project to look like.
 
