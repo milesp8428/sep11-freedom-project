@@ -36,6 +36,9 @@ This makes the object accelerated through using ```let gravity = 0.5;```, ```1sp
 ## Engineering Design Process
 I am still in the first step of the engineering design process. So far, I have researched my tool and thought about how to apply it to my game. Moving forward, I hope to continue doing the same thing, along with communicating with my partner to get a better idea of what we want our final project to look like.
 
+## Sourses 
+One of the sources I used was this [video](https://www.youtube.com/watch?v=jHTRu4iNTcA). It gave a good introduction to Phaser, and they are the same people who have this big website that is a really good tutorial on how to use Phaser. Another source that I used was [phaser.io](https://phaser.io/tutorials/making-your-first-phaser-3-game/part9); it gave me good starter code that I could use to understand Phaser.
+
 ## Skills
 One skill I learned has been how to think ahead and plan. This skill is very useful because, when working on any project, you have to have a plan going into it. Having a plan makes everything a lot easier because you know exactly what you need to do step by step.
 
