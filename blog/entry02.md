@@ -34,7 +34,7 @@ This makes the object accelerated through using ```let gravity = 0.5;```, ```1sp
  Over winter break, I plan to learn how to make a replay button.
 
 ## Engineering Design Process
-I am still in the first step of the engineering design process. So far, I have researched my tool and thought about how to apply it to my game. Moving forward, I hope to continue doing the same thing, along with communicating with my partner to get a better idea of what we want our final project to look like.
+I am still in the first step of the engineering design process. So far, I have researched my tool and thought about how to apply it to my game. Moving forward, I hope to continue doing the same thing, along with communicating with my partner to get a better idea of what we want our final project to look like. Specifically, I want to piece together parts that I've already researched and learn parts that I'm missing. I think that starting to figure out how things work together will show me what I'm missing. I'm not trying to start my project, but I am trying to see how everything is going to work together.
 
 ## Sourses 
 One of the sources I used was this [video](https://www.youtube.com/watch?v=jHTRu4iNTcA). It gave a good introduction to Phaser, and they are the same people who have this big website that is a really good tutorial on how to use Phaser. Another source that I used was [phaser.io](https://phaser.io/tutorials/making-your-first-phaser-3-game/part9); it gave me good starter code that I could use to understand Phaser.
